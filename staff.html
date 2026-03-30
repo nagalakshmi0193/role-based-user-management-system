@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Student details</h2>
+    <table  style="border: 1px solid black" cellpadding="10" >
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+        <tbody id="box"></tbody>
+    </table>
+    
+
+    <script>
+        
+        let x = JSON.parse(localStorage.getItem("user"))
+        console.log(x)
+        let students = x.filter(u => u.role=="student")
+        
+        let box =document.getElementById("box")
+
+        box.innerHTML = students.map(u =>`
+                <tr>
+                    <td>${u.name}</td>
+                    <td>${u.email}</td>
+                    <td>${u.role}</td>
+                </tr>
+                `
+        ).join("")
+
+
+
+        // document.getElementById("box").innerHTML =
+        // // "<tr>"+
+        // "<td>"+x[0].name+"</td>" + "<td>"+x[0].email+"</td>"+"<td>"+x[0].role+"</td>"
+        // // "</tr>"
+
+        
+    </script>
+</body>
+</html>

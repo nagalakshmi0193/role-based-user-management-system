@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>student details</h2>
+    <table  style="border: 1px solid black" cellpadding="10" >
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+        <tbody id="box"></tbody>
+        <!-- <button onclick="clear()">delete</button> -->
+    </table>
+    
+
+    <script>
+        let x = JSON.parse(localStorage.getItem("user"))||[]
+        console.log(x)
+        let students = x.filter(u => u.role=="student")
+        
+        let box =document.getElementById("box")
+
+        box.innerHTML = students.map(u =>`
+                <tr>
+                    <td>${u.name}</td>
+                    <td>${u.email}</td>
+                    <td>${u.role}</td>
+                </tr>
+                `
+        ).join("")
+        // let str =""
+        // students.forEach(u => {
+        //     str +=`
+        //         <tr>
+        //             <td>${u.name}</td>
+        //             <td>${u.email}</td>
+        //             <td>${u.role}</td>
+        //         </tr>
+        //         `
+        // });
+        // x.map(function(i){
+        //     if(i.role == "student"){
+        //         str +=`
+        //         <tr>
+        //             <td>${i.name}</td>
+        //             <td>${i.email}</td>
+        //             <td>${i.role}</td>
+        //         </tr>
+        //         `
+        //     }
+        // })
+        // box.innerHTML =str
+
+        // "<tr>"+
+        // "<td>"+x[0].name+"</td>" + "<td>"+x[0].email+"</td>"+"<td>"+x[0].role+"</td>"
+        // "</tr>" 
+        
+       
+        
+    </script>
+    
+</body>
+</html>

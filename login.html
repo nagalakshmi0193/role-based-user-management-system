@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="login">
+        <h2>Login:</h2>
+        <label>Email:</label>
+        <input type="text" id="lone"><br><br>
+        <label>Pass:</label>
+        <input type="text" id="ltwo"><br><br>
+        <label>Role:</label>
+        <select id="lthree">
+            <option value="student">student</option>
+            <option value="staff">staff</option>
+            <option value="admin">admin</option>
+        </select><br><br>
+        <button onclick="fun1()">login</button>
+    </div>
+    <script>
+        function fun1(){
+            let save =JSON.parse(localStorage.getItem("user")) 
+            console.log(save);
+            let email = document.getElementById("lone").value
+            let pass = document.getElementById("ltwo").value
+            let role = document.getElementById("lthree").value
+
+            let s=save.filter((x)=>x.email == email && x.pass == pass && x.role==role )
+             console.log(s);
+             if(s.length>0){
+              if(s[0].role=="admin"){
+                     location.href="admin.html"
+                    
+              }
+
+              if(s[0].role=="student"){
+                    location.href="student.html"
+              }
+              if(s[0].role=="staff"){
+                    location.href="staff.html"
+              }
+
+             }else{
+                window.alert("invalid login")
+             }
+        }
+    </script>
+</body>
+
+</html>
